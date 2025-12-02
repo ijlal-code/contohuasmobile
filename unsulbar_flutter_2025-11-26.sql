@@ -20,16 +20,16 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 
-# Dump of table produk
+# Dump of table film
 # ------------------------------------------------------------
 
-DROP TABLE IF EXISTS `produk`;
+DROP TABLE IF EXISTS `film`;
 
-CREATE TABLE `produk` (
+CREATE TABLE `film` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `namaProduk` text DEFAULT NULL,
-  `qty` int(2) DEFAULT NULL,
-  `harga` int(11) DEFAULT NULL,
+  `judul_film` text DEFAULT NULL,
+  `rating` decimal(3,1) DEFAULT NULL,
+  `tahun_rilis` int(4) DEFAULT NULL,
   `created_by` int(11) DEFAULT NULL,
   `created_date` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)

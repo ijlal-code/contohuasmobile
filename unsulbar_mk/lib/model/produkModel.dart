@@ -1,28 +1,28 @@
-class ProdukModel {
+class FilmModel {
   final String id;
-  final String namaProduk;
-  final String qtyProduk;
-  final String hargaProduk;
+  final String judul;
+  final String rating;
+  final String tahun;
   final String idUser;
   final String namaUser;
   final String createdDate;
 
-  ProdukModel({
+  FilmModel({
     required this.id,
-    required this.namaProduk,
-    required this.qtyProduk,
-    required this.hargaProduk,
+    required this.judul,
+    required this.rating,
+    required this.tahun,
     required this.idUser,
     required this.namaUser,
     required this.createdDate,
   });
 
-  factory ProdukModel.fromJson(Map<String, dynamic> json) {
-    return ProdukModel(
+  factory FilmModel.fromJson(Map<String, dynamic> json) {
+    return FilmModel(
       id: json['id'].toString(),
-      namaProduk: json['nama_produk'] ?? "",
-      qtyProduk: json['qty_produk'] ?? "",
-      hargaProduk: json['harga_produk'] ?? "",
+      judul: json['judul_film'] ?? "",
+      rating: json['rating']?.toString() ?? "",
+      tahun: json['tahun_rilis']?.toString() ?? "",
       idUser: json['id_user'].toString(),
       namaUser: json['nama_user'] ?? "",
       createdDate: json['created_date'] ?? "",

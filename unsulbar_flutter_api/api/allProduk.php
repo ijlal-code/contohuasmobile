@@ -8,19 +8,19 @@ require "../config/connect.php";
 $response = array();
 
 $sql = mysqli_query($con, "
-    SELECT A.id, A.namaProduk, A.qty, A.harga, 
-           A.created_by AS idUser, A.created_date, 
-           B.nama AS namaUser 
-    FROM produk A 
+    SELECT A.id, A.judul_film, A.rating, A.tahun_rilis,
+           A.created_by AS idUser, A.created_date,
+           B.nama AS namaUser
+    FROM film A
     LEFT JOIN users B ON A.created_by=B.id
 ");
 
 while ($data = mysqli_fetch_array($sql)) {
     $response[] = [
         "id"           => $data["id"],
-        "nama_produk"  => $data["namaProduk"],
-        "qty_produk"   => $data["qty"],
-        "harga_produk" => $data["harga"],
+        "judul_film"   => $data["judul_film"],
+        "rating"       => $data["rating"],
+        "tahun_rilis"  => $data["tahun_rilis"],
         "id_user"      => $data["idUser"],
         "nama_user"    => $data["namaUser"],
         "created_date" => $data["created_date"],

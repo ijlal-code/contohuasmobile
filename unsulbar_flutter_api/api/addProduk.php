@@ -8,20 +8,20 @@ require "../config/connect.php";
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
     $response = array();
-    $namaProduk = $_POST['namaProduk'];
-    $qtyProduk = $_POST['qtyProduk'];
-    $hargaProduk = $_POST['hargaProduk'];
+    $judulFilm = $_POST['judul_film'];
+    $rating = $_POST['rating'];
+    $tahunRilis = $_POST['tahun_rilis'];
     $idUser = $_POST['idUser'];
 
-    $sql = "INSERT INTO produk VALUE(NULL, '$namaProduk', '$qtyProduk', '$hargaProduk', '$idUser', NOW())";
+    $sql = "INSERT INTO film VALUE(NULL, '$judulFilm', '$rating', '$tahunRilis', '$idUser', NOW())";
     $insert = mysqli_query($con, $sql);
     if ($insert) {
         $response['flag'] = 1;
-        $response['message'] = "Produk Berhasil ditambahkan";
-        echo json_encode($response); 
+        $response['message'] = "Film berhasil ditambahkan";
+        echo json_encode($response);
     } else {
         $response['flag'] = 0;
-        $response['message'] = "Gagal menambah produk";
+        $response['message'] = "Gagal menambah film";
         echo json_encode($response);
     }
 }
