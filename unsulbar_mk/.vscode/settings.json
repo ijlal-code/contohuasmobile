@@ -1,0 +1,6 @@
+{
+    "dart.flutterAdditionalArgs": ["--no-ios"],
+    "dart.enableSdkFormatter": true,
+    "dart.checkForSdkUpdates": false,
+    "dart.allowAnalytics": false
+}
