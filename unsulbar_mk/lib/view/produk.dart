@@ -13,39 +13,28 @@ class Produk extends StatefulWidget {
 }
 
 class _ProdukState extends State<Produk> {
-  late Future<List<ProdukModel>> futureProduk;
+  late Future<List<FilmModel>> futureFilm;
 
   @override
   void initState() {
     super.initState();
-    futureProduk = fetchProduk();
+    futureFilm = fetchFilm();
   }
 
-  Future<List<ProdukModel>> fetchProduk() async {
+  Future<List<FilmModel>> fetchFilm() async {
     final response = await http.get(Uri.parse(BaseUrl.lihatProduk));
 
     if (response.statusCode == 200) {
       List jsonResponse = jsonDecode(response.body);
       return jsonResponse
-          .map((data) => ProdukModel.fromJson(data))
+          .map((data) => FilmModel.fromJson(data))
           .toList();
     } else {
-      throw Exception("Gagal memuat data produk");
+      throw Exception("Gagal memuat data film");
     }
   }
 
-  String formatRupiah(String v) {
-    final digits = v.replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits.isEmpty) return "Rp 0";
-    final chars = digits.split('').reversed.toList();
-    final parts = <String>[];
-    for (var i = 0; i < chars.length; i += 3) {
-      parts.add(chars.skip(i).take(3).toList().reversed.join());
-    }
-    return 'Rp ${parts.reversed.join('.') }';
-  }
-  
-  Future<void> deleteProduk(String id) async {
+  Future<void> deleteFilm(String id) async {
     final response = await http.post(
       Uri.parse(BaseUrl.hapusProduk),
       body: {"id": id},
@@ -55,11 +44,11 @@ class _ProdukState extends State<Produk> {
       final res = jsonDecode(response.body);
       if (res["status"] == "success") {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Produk berhasil dihapus")),
+          const SnackBar(content: Text("Film berhasil dihapus")),
         );
         // Refresh list
         setState(() {
-          futureProduk = fetchProduk();
+          futureFilm = fetchFilm();
         });
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -84,14 +73,14 @@ class _ProdukState extends State<Produk> {
 
           if (result == true) {
             setState(() {
-              futureProduk = fetchProduk();
+              futureFilm = fetchFilm();
             });
           }
         },
         child: const Icon(Icons.add),
       ),
-      body: FutureBuilder<List<ProdukModel>>(
-        future: futureProduk,
+      body: FutureBuilder<List<FilmModel>>(
+        future: futureFilm,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -107,13 +96,13 @@ class _ProdukState extends State<Produk> {
             // Tidak ada data
             return const Center(
               child: Text(
-                "Belum ada produk.",
+                "Belum ada film.",
                 style: TextStyle(fontSize: 18),
               ),
             );
           }
 
-          // Tampil List Produk
+          // Tampil List Film
           final list = snapshot.data!;
 
           return ListView.builder(
@@ -130,13 +119,10 @@ class _ProdukState extends State<Produk> {
                   contentPadding: const EdgeInsets.all(16),
                   leading: CircleAvatar(
                     backgroundColor: Colors.blue.shade100,
-                    child: Text(
-                      p.namaProduk.isNotEmpty ? p.namaProduk[0].toUpperCase() : '?',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
+                    child: const Icon(Icons.movie, color: Colors.blue),
                   ),
                   title: Text(
-                    p.namaProduk,
+                    p.judul,
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -146,10 +132,10 @@ class _ProdukState extends State<Produk> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 6),
-                      Text("Qty: ${p.qtyProduk}"),
-                      Text("Harga: ${formatRupiah(p.hargaProduk)}"),
+                      Text("Rating: ${p.rating}/10"),
+                      Text("Tahun Rilis: ${p.tahun}"),
                       const SizedBox(height: 6),
-                      Text("Oleh: ${p.namaUser} - ${p.createdDate}"),
+                      Text("Ditambahkan oleh: ${p.namaUser} - ${p.createdDate}"),
                     ],
                   ),
                   // tombol aksi edit & hapus
@@ -169,7 +155,7 @@ class _ProdukState extends State<Produk> {
                             ),
                           ).then((value) {
                             setState(() {
-                              futureProduk = fetchProduk();
+                              futureFilm = fetchFilm();
                             });
                           });
                         },
@@ -182,9 +168,9 @@ class _ProdukState extends State<Produk> {
                           final confirm = await showDialog(
                             context: context,
                             builder: (context) => AlertDialog(
-                              title: const Text("Hapus Produk"),
+                              title: const Text("Hapus Film"),
                               content: Text(
-                                  "Apakah Anda yakin ingin menghapus '${p.namaProduk}'?"),
+                                  "Apakah Anda yakin ingin menghapus '${p.judul}'?"),
                               actions: [
                                 TextButton(
                                     onPressed: () => Navigator.pop(context, false),
@@ -196,7 +182,7 @@ class _ProdukState extends State<Produk> {
                             ),
                           );
                           if (confirm == true) {
-                            deleteProduk(p.id);
+                            deleteFilm(p.id);
                           }
                         },
                       ),

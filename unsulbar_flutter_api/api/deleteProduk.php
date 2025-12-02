@@ -12,10 +12,10 @@ if ($id == "") {
     exit();
 }
 
-$sql = "DELETE FROM produk WHERE id='$id'";
+$sql = "DELETE FROM film WHERE id='$id'";
 
 if (mysqli_query($con, $sql)) {
-    echo json_encode(["status" => "success", "message" => "Produk berhasil dihapus"]);
+    echo json_encode(["status" => "success", "message" => "Film berhasil dihapus"]);
 } else {
     echo json_encode(["status" => "error", "message" => mysqli_error($con)]);
 }

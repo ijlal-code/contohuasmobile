@@ -7,7 +7,7 @@ import '../model/api.dart';
 import '../model/produkModel.dart';
 
 class TambahProduk extends StatefulWidget {
-  final ProdukModel? produk; // <-- untuk edit
+  final FilmModel? produk; // <-- untuk edit
 
   const TambahProduk({super.key, this.produk});
 
@@ -19,9 +19,9 @@ class _TambahProdukState extends State<TambahProduk> {
   final _key = GlobalKey<FormState>();
 
   // Controller untuk isi form
-  final TextEditingController namaC = TextEditingController();
-  final TextEditingController qtyC = TextEditingController();
-  final TextEditingController hargaC = TextEditingController();
+  final TextEditingController judulC = TextEditingController();
+  final TextEditingController ratingC = TextEditingController();
+  final TextEditingController tahunC = TextEditingController();
 
   String? idUser;
 
@@ -38,11 +38,11 @@ class _TambahProdukState extends State<TambahProduk> {
     super.initState();
     getPref();
 
-    // Jika MODE EDIT → isi form dari data produk
+    // Jika MODE EDIT → isi form dari data film
     if (widget.produk != null) {
-      namaC.text = widget.produk!.namaProduk;
-      qtyC.text = widget.produk!.qtyProduk;
-      hargaC.text = widget.produk!.hargaProduk;
+      judulC.text = widget.produk!.judul;
+      ratingC.text = widget.produk!.rating;
+      tahunC.text = widget.produk!.tahun;
     }
   }
 
@@ -59,15 +59,15 @@ class _TambahProdukState extends State<TambahProduk> {
   }
 
   // ==============================
-  //   API TAMBAH PRODUK
+  //   API TAMBAH FILM
   // ==============================
   addProduk() async {
     final response = await http.post(
       Uri.parse(BaseUrl.addProduk),
       body: {
-        'namaProduk': namaC.text,
-        'qtyProduk': qtyC.text,
-        'hargaProduk': hargaC.text,
+        'judul_film': judulC.text,
+        'rating': ratingC.text,
+        'tahun_rilis': tahunC.text,
         'idUser': idUser ?? "",
       },
     );
@@ -77,7 +77,7 @@ class _TambahProdukState extends State<TambahProduk> {
       if (res['flag'] == 1) {
         Navigator.pop(context, true);
         ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text("Produk berhasil ditambahkan")));
+            .showSnackBar(const SnackBar(content: Text("Film berhasil ditambahkan")));
       } else {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(res['message'])));
@@ -86,16 +86,16 @@ class _TambahProdukState extends State<TambahProduk> {
   }
 
   // ==============================
-  //   API UPDATE PRODUK
+  //   API UPDATE FILM
   // ==============================
   editProduk() async {
     final response = await http.post(
       Uri.parse(BaseUrl.editProduk),
       body: {
         'id': widget.produk!.id,
-        'namaProduk': namaC.text,
-        'qtyProduk': qtyC.text,
-        'hargaProduk': hargaC.text,
+        'judul_film': judulC.text,
+        'rating': ratingC.text,
+        'tahun_rilis': tahunC.text,
       },
     );
 
@@ -104,7 +104,7 @@ class _TambahProdukState extends State<TambahProduk> {
       if (res['status'] == "success") {
         Navigator.pop(context, true);
         ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text("Produk berhasil diperbarui")));
+            .showSnackBar(const SnackBar(content: Text("Film berhasil diperbarui")));
       } else {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(res['message'])));
@@ -118,7 +118,7 @@ class _TambahProdukState extends State<TambahProduk> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEdit ? "Edit Produk" : "Tambah Produk"),
+        title: Text(isEdit ? "Edit Film" : "Tambah Film"),
       ),
       body: Form(
         key: _key,
@@ -126,21 +126,21 @@ class _TambahProdukState extends State<TambahProduk> {
           padding: const EdgeInsets.all(16),
           children: [
             TextFormField(
-              controller: namaC,
-              validator: (e) => e!.isEmpty ? "Masukkan nama produk" : null,
-              decoration: const InputDecoration(labelText: "Nama Produk"),
+              controller: judulC,
+              validator: (e) => e!.isEmpty ? "Masukkan judul film" : null,
+              decoration: const InputDecoration(labelText: "Judul Film"),
             ),
             TextFormField(
-              controller: qtyC,
+              controller: ratingC,
               keyboardType: TextInputType.number,
-              validator: (e) => e!.isEmpty ? "Masukkan qty produk" : null,
-              decoration: const InputDecoration(labelText: "Qty Produk"),
+              validator: (e) => e!.isEmpty ? "Masukkan rating (1-10)" : null,
+              decoration: const InputDecoration(labelText: "Rating (1-10)"),
             ),
             TextFormField(
-              controller: hargaC,
+              controller: tahunC,
               keyboardType: TextInputType.number,
-              validator: (e) => e!.isEmpty ? "Masukkan harga produk" : null,
-              decoration: const InputDecoration(labelText: "Harga Produk"),
+              validator: (e) => e!.isEmpty ? "Masukkan tahun rilis" : null,
+              decoration: const InputDecoration(labelText: "Tahun Rilis"),
             ),
             const SizedBox(height: 20),
             ElevatedButton(
